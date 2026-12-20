@@ -48,11 +48,21 @@ the inference script uses `conf=0.25`; do not interpret the separate curve
 summaries as metrics measured at that threshold. The confidence plots help show
 how changing the threshold trades off missed detections against false alarms.
 
+For object detection, **precision** is the fraction of predicted boxes counted
+as correct, and **recall** is the fraction of annotated boxes found by the
+model. **F1** is their harmonic mean. **Average precision (AP)** summarizes
+precision across recall levels; **mAP** averages AP across classes (there is
+only one class here). The `@0.50` suffix means a predicted box is matched using
+an intersection-over-union threshold of 0.50. The `@0.50–0.95` metric averages
+over thresholds from 0.50 to 0.95 and is a stricter localization summary.
+
 The dataset manifest contains **1,115 images**: **994 training** and **121
 validation** images. The three images in `Imgs To Identify` are inference
 examples, not an independent test set, and are not used to calculate the
 validation metrics. The repository does not include a separate test split or
-enough run metadata to establish broader clinical performance.
+enough run metadata to establish broader clinical performance. The dataset
+manifest also does not document whether images were split by patient, which is
+important when interpreting validation results for medical images.
 
 ### Validation plots
 
