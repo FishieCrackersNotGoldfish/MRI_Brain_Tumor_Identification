@@ -13,7 +13,7 @@ manifest.
 
 ## What the model does
 
-- Loads the trained weights from [`mri_tumors.pt`](./mri_tumors.pt).
+- Loads the trained weights from my model [`mri_tumors.pt`](./mri_tumors.pt).
 - Runs detection on supported images in `Imgs To Identify` with a confidence
   threshold of `0.25`.
 - Predicts one class: `tumor`. Each detection includes a confidence score and a
@@ -47,14 +47,8 @@ These are not all measurements at the same confidence threshold. In particular,
 the inference script uses `conf=0.25`; do not interpret the separate curve
 summaries as metrics measured at that threshold. The confidence plots help show
 how changing the threshold trades off missed detections against false alarms.
-
-For object detection, **precision** is the fraction of predicted boxes counted
-as correct, and **recall** is the fraction of annotated boxes found by the
-model. **F1** is their harmonic mean. **Average precision (AP)** summarizes
-precision across recall levels; **mAP** averages AP across classes (there is
-only one class here). The `@0.50` suffix means a predicted box is matched using
-an intersection-over-union threshold of 0.50. The `@0.50–0.95` metric averages
-over thresholds from 0.50 to 0.95 and is a stricter localization summary.
+Because my **final LR of 0.00004** means the schedule fully decayed, training more 
+epochs likely won't improve the model's performance.
 
 The dataset manifest contains **1,115 images**: **994 training** and **121
 validation** images. The three images in `Imgs To Identify` are inference
@@ -142,10 +136,6 @@ directory of images supported by Ultralytics.
   candidate detections, while higher thresholds can suppress real findings.
   The selected `0.25` threshold is an implementation setting, not a clinically
   validated operating point.
-- **Incomplete reproducibility details.** The repository does not document the
-  exact model architecture variant, training hyperparameters, software/hardware
-  versions, or a full experiment log. Reproducing or comparing results requires
-  recording those details alongside future runs.
 
 ## Dataset attribution
 
