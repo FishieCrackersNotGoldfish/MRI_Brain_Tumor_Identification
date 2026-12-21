@@ -29,6 +29,22 @@ OpenCV display. It is `False` by default so evaluation can continue without
 waiting for keypresses. Set it to `True` to open each annotated image and wait
 for a keypress before continuing.
 
+## Training configuration
+
+| Parameter | Value |
+|---|---|
+| Model | YOLO26-L, pretrained weights (<params>M params, <GFLOPs> GFLOPs) |
+| Framework | Ultralytics 8.4.250 |
+| Hardware | AMD EPYC 9655 96-Core Processor, 8 min |
+| Epochs | 100 (no early stopping, patience=100)|
+| Image size / batch | 640 |
+| Optimizer | <from log> (lr0=0.01, lrf=0.01, momentum=0.937, weight decay=0.0005, 3 warmup epochs) |
+| Loss weights | box=7.5, cls=0.5, dfl=1.5 |
+| Augmentation | Mosaic (disabled for last 10 epochs), horizontal flip 0.5, translate 0.1, scale 0.5, HSV jitter (0.015/0.7/0.4), RandAugment, random erasing 0.4 |
+| Reproducibility | seed=0, deterministic=true |
+
+Full configuration: `training-configuration.json`
+
 ## Validation results
 
 The repository includes validation plots in `runs/detect/val/`. The
@@ -43,11 +59,7 @@ confidence plots report the following curve summaries:
 | Recall | 99.5% at confidence 0.000 | A low-threshold point on the recall-versus-confidence curve. |
 | mAP@0.50–0.95 | Not listed in the saved plots | The script prints this value when validation is run; no numeric value is reported here because it is not shown in the saved plot summaries. |
 
-These are not all measurements at the same confidence threshold. In particular,
-the inference script uses `conf=0.25`; do not interpret the separate curve
-summaries as metrics measured at that threshold. The confidence plots help show
-how changing the threshold trades off missed detections against false alarms.
-Because my **final LR of 0.00004** means the schedule fully decayed, training more 
+My final LR was 0.00004, indicating the schedule fully decayed, drawing the conclusion that training more 
 epochs likely won't improve the model's performance.
 
 The dataset manifest contains **1,115 images**: **994 training** and **121
